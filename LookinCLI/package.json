@@ -1,0 +1,39 @@
+{
+  "name": "@andy-sheng/lookin-cli-skill",
+  "version": "0.1.0",
+  "description": "Installer for the lookin-cli Claude Code skill — inspect & modify the live UI of running iOS apps from the CLI. Drops the skill into ~/.claude/skills and builds/links the binary.",
+  "bin": {
+    "lookin-cli-skill": "./install.mjs"
+  },
+  "files": [
+    "install.mjs",
+    "skill/",
+    "build.sh",
+    "Sources/",
+    "Tests/",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "Tests/run_tests.sh"
+  },
+  "keywords": [
+    "ios",
+    "lookin",
+    "ui-hierarchy",
+    "claude-code",
+    "claude-skill",
+    "debugging"
+  ],
+  "engines": {
+    "node": ">=16"
+  },
+  "os": [
+    "darwin"
+  ],
+  "license": "GPL-3.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andy-sheng/Lookin.git",
+    "directory": "LookinCLI"
+  }
+}

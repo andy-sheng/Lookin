@@ -99,7 +99,21 @@ lookin-cli dump --screenshot screen.png    # 7. 截图肉眼核对
 
 ## 给 Claude Code 用的 Skill
 
-已配套一个 Claude Code skill（`~/.claude/skills/lookin-cli/SKILL.md`），当对话里涉及"看 iOS 屏幕上有什么 / 调试布局 / 检查某个 view 的属性 / 实时改属性"等场景时会自动触发，指导 agent 用本 CLI 完成检视。skill 里包含 binary 定位与按需构建、`oid 会随重启变化` 等关键约定。
+配套一个 Claude Code skill（源码在 `skill/SKILL.md`，随 CLI 一起版本管理），当对话里涉及"看 iOS 屏幕上有什么 / 调试布局 / 检查某个 view 的属性 / 实时改属性"等场景时会自动触发，指导 agent 用本 CLI 完成检视。
+
+### 安装（npx）
+
+```bash
+# 从仓库本地安装（会顺带构建二进制并软链到 ~/.local/bin）
+cd Lookin/LookinCLI && npx .
+
+# 或发布到 npm 后，任意机器一行安装：
+npx @andy-sheng/lookin-cli-skill
+```
+
+`install.mjs` 做两件事：① 把 `skill/SKILL.md` 拷到 `~/.claude/skills/lookin-cli/`；② 若 `lookin-cli` 不在 PATH 且能找到 LookinServer 源码，则 `build.sh` 构建并软链 `bin/lookin-cli` 到 `~/.local/bin/`（找不到源码时打印手动构建指引）。重新运行即可更新 skill。
+
+> 说明：从 npm registry 安装时只保证 skill 落地；二进制需要 LookinServer 源码才能编译，因此真正能自动构建的是「在完整 checkout 里跑 `npx .`」这条路径，否则按提示用 `build.sh` 手动构建。
 
 ## 测试
 
